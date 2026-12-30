@@ -1,0 +1,26 @@
+# Java and Maven build output
+**/target/
+*.class
+
+# Node.js and frontend build output
+**/node_modules/
+frontend/dist/
+npm-debug.log*
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# IDE and operating system files
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Logs and temporary files
+*.log
+*.tmp

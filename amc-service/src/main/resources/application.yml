@@ -1,0 +1,82 @@
+spring:
+  application:
+    name: amc-reminder
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.mongo.MongoAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.mongo.MongoDataAutoConfiguration
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 20MB
+
+server:
+  port: ${SERVER_PORT:8080}
+  forward-headers-strategy: framework
+  undertow:
+    direct-buffers: true
+    buffer-size: 32768
+    io-threads: 8
+    worker-threads: 400
+    no-request-timeout: 120000
+  connection-timeout: 20000
+  servlet:
+    session:
+      timeout: 86400s
+      cookie:
+        name: JSESSIONID
+        http-only: true
+        secure: false
+        same-site: lax
+
+mongodb:
+  minConnectionsPerHost: 2
+  maxConnectionsPerHost: 100
+  connectTimeout: 20000
+  socketTimeout: 60000
+  serverSelectionTimeoutMs: 30000
+  maxWaitTimeMS: 120000
+  source:
+    database: ${MONGO_DATABASE:amc_reminder}
+    authSource: ${MONGO_AUTH_SOURCE:admin}
+    username: ${MONGO_USERNAME:}
+    password: ${MONGO_PASSWORD:}
+    nodes: ${MONGO_NODES:localhost:27017}
+
+scheduler:
+  reminder:
+    cron: ${SCHEDULER_REMINDER_CRON:0 */5 * * * *}
+
+whatsapp:
+  api:
+    phone-number-id: ${WHATSAPP_PHONE_NUMBER_ID:}
+    access-token: ${WHATSAPP_ACCESS_TOKEN:}
+    verify-token: ${WHATSAPP_VERIFY_TOKEN:amc_reminder_verify_token}
+    app-secret: ${WHATSAPP_APP_SECRET:}
+    version: ${WHATSAPP_API_VERSION:v19.0}
+
+aws:
+  ses:
+    access-key: ${AWS_ACCESS_KEY_ID:}
+    secret-key: ${AWS_SECRET_ACCESS_KEY:}
+    region: ${AWS_REGION:ap-south-1}
+    sender-email: ${AWS_SES_SENDER_EMAIL:notifications@amcreminder.in}
+    sender-name: ${AWS_SES_SENDER_NAME:AMC Reminder}
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operationsSorter: method
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when_authorized

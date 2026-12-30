@@ -1,0 +1,17 @@
+server:
+  servlet:
+    session:
+      cookie:
+        secure: false
+        same-site: lax
+
+mongodb:
+  source:
+    database: amc_reminder_dev
+    nodes: ${MONGO_NODES:localhost:27017}
+
+logging:
+  level:
+    root: INFO
+    in.amcreminder: DEBUG
+    org.springframework.data.mongodb.core.MongoTemplate: DEBUG

@@ -1,0 +1,22 @@
+server:
+  servlet:
+    session:
+      cookie:
+        secure: true
+        same-site: none
+
+mongodb:
+  minConnectionsPerHost: 10
+  maxConnectionsPerHost: 200
+  source:
+    database: ${MONGO_DATABASE:amc_reminder_prod}
+    authSource: admin
+    username: ${MONGO_USERNAME}
+    password: ${MONGO_PASSWORD}
+    nodes: ${MONGO_NODES}
+
+logging:
+  level:
+    root: INFO
+    in.amcreminder: INFO
+    org.springframework.data.mongodb.core.MongoTemplate: WARN

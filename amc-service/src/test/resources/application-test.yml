@@ -1,0 +1,41 @@
+spring:
+  application:
+    name: amc-reminder-test
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.mongo.MongoAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.mongo.MongoDataAutoConfiguration
+  main:
+    allow-bean-definition-overriding: true
+  data:
+    mongodb:
+      auto-index-creation: false
+
+mongodb:
+  enabled: false
+  source:
+    database: amc_reminder_test
+    nodes: localhost:27017
+
+scheduler:
+  reminder:
+    cron: "0 0 0 1 1 ?"
+
+whatsapp:
+  api:
+    phone-number-id: "test-phone-id"
+    access-token: "test-token"
+    verify-token: "test-verify-token"
+
+aws:
+  ses:
+    access-key: "test-key"
+    secret-key: "test-secret"
+    region: "ap-south-1"
+
+server:
+  servlet:
+    session:
+      cookie:
+        secure: false
+        same-site: lax
